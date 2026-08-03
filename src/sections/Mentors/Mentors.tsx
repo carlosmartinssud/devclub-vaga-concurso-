@@ -1,0 +1,1 @@
+import { ContentSection } from '../../components/common/ContentSection'; import { sections } from '../../data/site'; export function Mentors(){ return <ContentSection content={sections[4]} index={5} /> }

@@ -1,0 +1,1 @@
+import { ContentSection } from '../../components/common/ContentSection'; import { sections } from '../../data/site'; export function Community(){ return <ContentSection content={sections[6]} index={7} /> }

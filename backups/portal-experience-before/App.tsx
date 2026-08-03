@@ -1,0 +1,20 @@
+import { lazy, Suspense, useState } from 'react'
+import { BackgroundEffects } from './components/common/BackgroundEffects'
+import { CursorGlow } from './components/motion/CursorGlow'
+import { Header } from './components/layout/Header'
+import { MotionProvider } from './components/motion/MotionProvider'
+import { ReducedMotionProvider } from './components/motion/ReducedMotionProvider'
+import { SmoothScrollProvider } from './components/motion/SmoothScrollProvider'
+import { Hero } from './sections/Hero/Hero'
+import { Intro } from './sections/Intro/Intro'
+
+const LearningPaths = lazy(() => import('./sections/LearningPaths/LearningPaths').then(module => ({ default: module.LearningPaths })))
+const Footer = lazy(() => import('./sections/Footer/Footer').then(module => ({ default: module.Footer })))
+
+export default function App() {
+  const [introVisible, setIntroVisible] = useState(true)
+  return <ReducedMotionProvider><MotionProvider><SmoothScrollProvider>
+    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a><BackgroundEffects /><CursorGlow />
+    {introVisible ? <Intro onEnter={() => setIntroVisible(false)} /> : <div className="site-shell is-ready"><Header /><main id="conteudo"><Hero /><Suspense fallback={null}><LearningPaths /></Suspense></main><Suspense fallback={null}><Footer /></Suspense></div>}
+  </SmoothScrollProvider></MotionProvider></ReducedMotionProvider>
+}
